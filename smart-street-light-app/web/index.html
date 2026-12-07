@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LightWatch | Street Light Fault Reporting</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="LightWatch home">
+      <span class="brand-icon">☼</span>
+      <span>Light<span class="brand-accent">Watch</span></span>
+    </a>
+    <nav>
+      <button class="nav-btn active" data-view="citizen">Citizen portal</button>
+      <button class="nav-btn" data-view="admin">Admin portal</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">SMART CITY · COMMUNITY REPORTING</p>
+        <h1>Brighter streets<br><span>start with you.</span></h1>
+        <p class="hero-copy">Report a faulty street light in your area and follow its repair progress.</p>
+        <a class="primary-link" href="#report-form">Report a fault <span>→</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="moon"></div><div class="glow"></div>
+        <div class="lamp lamp-one"><i></i><b></b></div>
+        <div class="lamp lamp-two"><i></i><b></b></div>
+        <div class="road"></div>
+        <div class="building b1"></div><div class="building b2"></div><div class="building b3"></div>
+      </div>
+    </section>
+
+    <section id="citizen-view">
+      <div class="section-heading">
+        <div><p class="eyebrow">CITIZEN SERVICES</p><h2>Report and track</h2></div>
+        <span class="demo-tag">Prototype mode</span>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card"><span class="stat-symbol">☼</span><div><p>Total reports</p><strong id="total-count">0</strong></div></article>
+        <article class="stat-card"><span class="stat-symbol amber">◷</span><div><p>Pending</p><strong id="pending-count">0</strong></div></article>
+        <article class="stat-card"><span class="stat-symbol green">✓</span><div><p>Resolved</p><strong id="resolved-count">0</strong></div></article>
+      </div>
+
+      <div class="content-grid">
+        <section class="panel form-panel" id="report-form">
+          <div class="panel-title"><div><p class="eyebrow">NEW COMPLAINT</p><h3>Report a street light</h3></div><span class="step-number">01</span></div>
+          <form id="fault-form">
+            <label for="reporter">Your name</label>
+            <input id="reporter" name="reporter" placeholder="Enter your name" required maxlength="70">
+
+            <label for="location">Street / area location</label>
+            <input id="location" name="location" placeholder="e.g. 5th Main Road, Jayanagar" required maxlength="140">
+
+            <div class="two-fields">
+              <div><label for="fault-type">Fault type</label>
+                <select id="fault-type" name="faultType" required>
+                  <option value="">Select fault</option>
+                  <option>Light not working</option><option>Light flickering</option>
+                  <option>Pole damaged</option><option>Light stays on during daytime</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div><label for="pole-id">Pole ID <span class="optional">(optional)</span></label>
+                <input id="pole-id" name="poleId" placeholder="e.g. SL-102" maxlength="30">
+              </div>
+            </div>
+
+            <label for="description">Description</label>
+            <textarea id="description" name="description" rows="3" placeholder="Add details that can help the maintenance team..." required maxlength="500"></textarea>
+
+            <label for="photo">Photo evidence <span class="optional">(optional)</span></label>
+            <input id="photo" name="photo" type="file" accept="image/*">
+            <p class="file-note" id="file-note">You can attach one image (up to 5 MB).</p>
+
+            <button class="primary-btn" type="submit">Submit complaint <span>→</span></button>
+            <p class="form-message" id="form-message" role="status"></p>
+          </form>
+        </section>
+
+        <section class="panel reports-panel">
+          <div class="panel-title"><div><p class="eyebrow">YOUR ACTIVITY</p><h3>Recent complaints</h3></div><span class="count-pill" id="report-count">0 reports</span></div>
+          <div id="citizen-reports" class="report-list">
+            <div class="empty-state"><span>☼</span><h4>No reports yet</h4><p>Your submitted complaints will appear here.</p></div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="admin-view" hidden>
+      <div class="section-heading"><div><p class="eyebrow">CONTROL CENTRE</p><h2>Admin dashboard</h2></div><span class="demo-tag">Demo admin access</span></div>
+      <div class="admin-notice">This is a front-end demonstration. Real admin authentication and shared database access will be added in the backend phase.</div>
+      <div class="stats-grid">
+        <article class="stat-card"><span class="stat-symbol">☼</span><div><p>Total reports</p><strong id="admin-total">0</strong></div></article>
+        <article class="stat-card"><span class="stat-symbol amber">◷</span><div><p>Open reports</p><strong id="admin-open">0</strong></div></article>
+        <article class="stat-card"><span class="stat-symbol green">✓</span><div><p>Resolved</p><strong id="admin-resolved">0</strong></div></article>
+      </div>
+      <section class="panel admin-table-panel">
+        <div class="panel-title"><div><p class="eyebrow">MAINTENANCE QUEUE</p><h3>All reported faults</h3></div></div>
+        <div class="table-wrap">
+          <table><thead><tr><th>Complaint</th><th>Location</th><th>Fault</th><th>Date</th><th>Status</th><th>Update</th></tr></thead>
+          <tbody id="admin-rows"><tr><td colspan="6" class="table-empty">No complaints have been submitted.</td></tr></tbody></table>
+        </div>
+      </section>
+    </section>
+    <footer>LightWatch · Smart Street Light Fault Reporting System <span>College mini-project prototype</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
